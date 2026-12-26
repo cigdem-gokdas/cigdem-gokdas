@@ -16,9 +16,9 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-BG, PANEL, LINE, ART = "#ffffff", "#ffffff", "#d3c5f3", "#f4effd"
-TXT, DIM, NIGHT = "#2a1d4e", "#6b5d8e", "#171226"
-LILAC, VIOLET, SAFFRON, AMBER, LEAF, ROSE = "#7a4fe0", "#8f6be8", "#ffb02e", "#b35f00", "#2f9c69", "#e0709f"
+BG, PANEL, LINE, ART = "#0d1117", "#0d1117", "#3a3557", "#17142a"
+TXT, DIM, NIGHT = "#f4f0ff", "#a8a0c6", "#17142a"
+LILAC, VIOLET, SAFFRON, AMBER, LEAF, ROSE = "#c3a9ff", "#8f6be8", "#ffb02e", "#ffb02e", "#63c390", "#f08fb8"
 
 FONTS = {}
 def font(name, w):
@@ -103,7 +103,7 @@ def crocus(b, W=560, H=660):
     return np.ndarray((H, W, 4), np.uint8, s.get_data())[:, :, 2::-1].copy() / 255, np.ndarray((H, W, 4), np.uint8, s.get_data())[:, :, 3].copy() / 255
 
 INK = ["#f0e8ff", "#cdb8ff", "#a988f5", "#7f5bdd", "#6243b8", "#ffb02e", "#ff7a2e", "#63c390", "#d3f5df"]
-SHOWN = ["#c0abf3", "#a486ee", "#8a63e6", "#6f48d3", "#5632ad", "#f09a00", "#e8590c", "#2f9c69", "#6fc198"]
+SHOWN = ["#ffffff", "#f6f1ff", "#ddd0ff", "#b49bf0", "#8468cf", "#ffb02e", "#ff7a2e", "#63c390", "#a5e6c4"]
 INKV = np.array([rgb(c) for c in INK])
 def ascii_cells(b, cols, rows):
     img, al = crocus(b); H, W = al.shape; out = {}
@@ -117,7 +117,7 @@ def ascii_cells(b, cols, rows):
             v = m.mean(0); lum = v @ (.3, .55, .15)
             if lum < .16: continue
             i = int(((INKV - v) ** 2).sum(1).argmin())
-            out[r, q] = (max(1, 7 - int(max(0, lum - .16) / .72 * 7)) if a > .75 else 1, i)
+            out[r, q] = (min(7, int(max(0, lum - .16) / .72 * 8)) if a > .75 else 1, i)
     return out
 RAMP = ":-=+*%#@"
 
@@ -246,7 +246,7 @@ def cards():
     a = "".join(f'<circle class="q" cx="210" cy="84" r="{r0}" fill="none" stroke="{LILAC}" stroke-width="2.5" style="animation-delay:-{i*1.33:.2f}s"/>' for i, r0 in enumerate((44, 44, 44)))
     a += f'<rect x="176" y="24" width="68" height="120" rx="13" fill="{PANEL}" stroke="{LILAC}" stroke-width="3"/><path class="h" d="M210 104C184 86 188 64 201 64C207 64 210 70 210 73C210 70 213 64 219 64C232 64 236 86 210 104Z" fill="{ROSE}"/>'
     for i, (x, y, s) in enumerate(((22, 28, "Where was I?"), (268, 64, "Making tea."), (22, 100, "My pills?"), (268, 122, "Taken at 9."))):
-        w = width(s, 13.5) + 22; c = "#e2d6fa" if x < 200 else "#c9b3fb"
+        w = width(s, 13.5) + 22; c = "#33264f" if x < 200 else "#5b36b8"
         a += f'<g class="t{i}"><rect x="{x}" y="{y-20}" width="{w:.0f}" height="30" rx="15" fill="{c}"/>{text(s, x+11, y, 13.5)}</g>'
     card("myosa", "Myosa", "A patient voice companion for", "people living with Alzheimer's", a,
          "@keyframes q{from{transform:scale(1);opacity:.7}to{transform:scale(3.4);opacity:0}}.q{transform-origin:210px 84px;animation:q 4s linear infinite}@keyframes h{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}}.h{transform-origin:210px 84px;animation:h 1.4s infinite}" + "".join(f".t{i}{{animation:t{i} 9s infinite}}@keyframes t{i}{{0%,{4+i*14}%{{opacity:0}}{8+i*14}%,94%{{opacity:1}}100%{{opacity:0}}}}" for i in range(4)))
@@ -277,7 +277,7 @@ NOTES = [("Machines with a face", "I build avatars that talk,", "voices that sou
 def about(mobile=False):
     W, H = (440, 706) if mobile else (860, 372); b = window(W, H, "cat about.txt")
     css = "@keyframes m{0%,100%{transform:scale(1,.3)}40%{transform:scale(1,1.2)}}.m{transform-box:fill-box;transform-origin:center;animation:m .8s ease-in-out infinite}@keyframes w{from{opacity:.15}}.w{animation:w .8s ease-in-out infinite alternate}@keyframes r{to{transform:rotate(360deg)}}.r{animation:r 24s linear infinite}@keyframes s{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.s{transform-origin:0 -44px;animation:s 3s ease-in-out infinite}@keyframes b{50%{transform:translateY(-5px)}}.b{animation:b 3s ease-in-out infinite}"
-    head = f'<path d="M-30-6C-38-34-20-50 0-50C20-50 38-34 30-6Z" fill="#3a2378"/><path d="M0-40C22-40 28-20 27 0C25 18 13 32 0 32C-13 32-25 18-27 0C-28-20-22-40 0-40Z" fill="{VIOLET}"/><path d="M-28-6C-22-24-8-30 4-31C16-28 24-20 28-6C30-34 16-46 0-46C-16-46-30-34-28-6Z" fill="#3a2378"/><circle cx="-10" cy="0" r="3.6" fill="#fff"/><circle cx="10" cy="0" r="3.6" fill="#fff"/><ellipse class="m" cy="17" rx="7" ry="5" fill="{SAFFRON}"/>'
+    head = f'<path d="M-30-6C-38-34-20-50 0-50C20-50 38-34 30-6Z" fill="#5a3fb0"/><path d="M0-40C22-40 28-20 27 0C25 18 13 32 0 32C-13 32-25 18-27 0C-28-20-22-40 0-40Z" fill="{VIOLET}"/><path d="M-28-6C-22-24-8-30 4-31C16-28 24-20 28-6C30-34 16-46 0-46C-16-46-30-34-28-6Z" fill="#5a3fb0"/><circle cx="-10" cy="0" r="3.6" fill="#fff"/><circle cx="10" cy="0" r="3.6" fill="#fff"/><ellipse class="m" cy="17" rx="7" ry="5" fill="{SAFFRON}"/>'
     waves = "".join(f'<path class="w" style="animation-delay:{i*.2}s" d="M{34+i*9} {-6-i*5}Q{40+i*11} 8 {34+i*9} {22+i*5}" fill="none" stroke="{SAFFRON}" stroke-width="4" stroke-linecap="round"/>' for i in range(2))
     ro = f'<g class="r"><path d="{rose(0,0,46)}" fill="{VIOLET}" fill-opacity=".35" stroke="{LILAC}" stroke-width="2.5"/><circle r="5" fill="{SAFFRON}"/></g>'
     medal = f'<g class="s"><path d="M-22-46L-6-4H8L-6-46ZM22-46L6-4H-8L6-46Z" fill="{VIOLET}"/><circle cy="14" r="26" fill="{SAFFRON}"/><circle cy="14" r="19" fill="none" stroke="#fff" stroke-width="2.5"/>' + text("2", 0, 23, 24, NIGHT, big=True, anchor="middle") + "</g>"
