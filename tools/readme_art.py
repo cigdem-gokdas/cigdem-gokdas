@@ -27,43 +27,6 @@ def crocus(t=1, h=1):
     return s
 
 
-def glass(t=1):
-    s = Scene((-1, -1, 1, 1), gap=.03)
-    s.put(segment(.2, -.16, .62, -.78, .1), 2, .1); s.put(circle(.56, -.12, .28), 1, .1); s.put(circle(.42, -.12, .28), 6, shade=1, gap=.02)
-    for i, r in enumerate((.34, .26, .18, .1)): s.put(ellipse(r * .8, r, -.12, .28).shell(.026) - box(.2, .12, -.12 + (.2 if i % 2 else -.2), .28 - r, 0), 5, shade=.9, gap=0)
-    return s
-
-
-def fairy(t=1):
-    s = Scene((-1, -1, 1, 1), gap=.03)
-    for k in (-1, 1):
-        s.put(petal(.78, .2).turn(k * 58).move(0, -.02), 0, .14); s.put(petal(.56, .16).turn(k * 112).move(0, -.06), 2, .12)
-    s.put(polygon([(-.09, .08), (.09, .08), (.36, -.66), (.16, -.6), (0, -.7), (-.16, -.6), (-.36, -.66)], .03), 1, .14)
-    s.put(segment(-.09, -.66, -.11, -.92, .03), 4, .05); s.put(segment(.09, -.66, .11, -.92, .03), 4, .05)
-    s.put(bezier((.08, .02), (.34, -.06), (.52, .2), .035), 4, .05); s.put(circle(.25, 0, .4), 2, .1); s.put(circle(.11, 0, .7), 2, .08); s.put(ellipse(.19, .2, 0, .3), 4, .14); s.put(circle(.028, .075, .3).mirror(), 5, shade=1, gap=0); s.put(bezier((-.06, .2), (0, .165), (.06, .2), .014), 5, shade=1, gap=0)
-    s.put(segment(.5, .14, .62, .42, .018), 6, shade=1, gap=.01); s.put(polygon([(.66 + (.15 if i % 2 == 0 else .06) * math.sin(i * math.pi / 5), .55 + (.15 if i % 2 == 0 else .06) * math.cos(i * math.pi / 5)) for i in range(10)], .01), 1, shade=1, gap=.015)
-    return s
-
-
-def film(t=1):
-    s = Scene((-1, -1, 1, 1), gap=.025)
-    s.put(box(1.36, .86, 0, -.34, .05), 2, .3)
-    s.put(polygon([(-.14, -.1), (-.14, -.58), (.3, -.34)], .03), 1, shade=1)
-    for tilt, y in ((0, .19), (17, .44)):
-        bar = lambda sh: sh.turn(tilt).move(-.1 * (tilt > 0) , y)
-        s.put(bar(box(1.36, .2, 0, 0, .02)), 6, shade=1, gap=.02)
-        for i in range(4): x = -.5 + i * .34; s.put(bar(polygon([(x - .1, -.1), (x + .04, -.1), (x + .14, .1), (x, .1)])), 5, shade=.95, gap=0)
-    return s
-
-
-def palette(t=1):
-    s = Scene((-1, -1, 1, 1), gap=.03)
-    s.put(ellipse(.78, .58, 0, -.2) - circle(.13, .34, -.42), 4, .24)
-    for x, y, c in ((-.46, -.2, 1), (-.26, .06, 0), (.06, .14, 3), (.38, .02, 6), (-.3, -.46, 2)): s.put(circle(.115, x, y), c, .07, gap=.02)
-    s.put(segment(.02, -.3, .62, .66, .035), 2, .05); s.put(leaf(.32, .17).turn(-32).move(.6, .62), 1, .07)
-    return s
-
-
 def path(s):
     """My path, as one flower that keeps growing."""
     night(s); step = [("2024", "Computer engineering", "İstinye University", .0, .12), ("2025", "42 İstanbul", "four weeks of C", 0, .45), ("Summer 2026", "Software internship", "İşler Teknoloji", .4, .75), ("Now", "Mathematics", "Yıldız Technical", 1, 1)]
@@ -77,35 +40,58 @@ def path(s):
         s.text(when, tx, ty_, 14, SAFFRON[0], "bold", a, on=NIGHT); s.text(what, tx, ty_ + 25, 17, CREAM, "bold", a, limit=lim, on=NIGHT); s.text(where, tx, ty_ + 48, 14, LILAC, "body", a, limit=lim, on=NIGHT)
 
 
-def loves(s):
-    night(s)
-    for i, (make, name) in enumerate(((glass, "detective stories"), (fairy, "fairy tales"), (film, "film"), (palette, "art"))):
-        b = (14 + (i % 2) * 210, 6 + (i // 2) * 226, 202, 190) if s.mobile else (22 + i * 206, 8, 198, 196)
-        c, floor = b[0] + b[2] / 2, b[1] + b[3] - 12
-        s.path([(c + b[2] * .42 * math.cos(j * math.pi / 20), floor + 8 * math.sin(j * math.pi / 20)) for j in range(40)], LAMP, close=True, opacity=.16)
-        with s.group(**s.rise(i * 2)): M.draw_halftone(s, make(), (b[0] + 12, b[1] + 6, b[2] - 24, b[3] - 18), cell=3.9, colors=INKS, paper=NIGHT)
-        s.text(name, c, b[1] + b[3] + 20, 15, CREAM, "body", "middle", on=NIGHT)
+STACK = {"Languages": ["Python", "TypeScript", "JavaScript", "Dart", "Go", "C", "C++"],
+         "Mobile": ["Flutter", "React Native", "Expo"],
+         "Web and backend": ["Node.js", "Express", "FastAPI", "Tailwind CSS"],
+         "AI": ["AI agents", "MCP", "Claude Agent SDK", "Gemini API", "Ollama", "RAG"],
+         "Data": ["PostgreSQL", "Prisma", "Supabase", "MongoDB", "SQLite", "FalkorDB"],
+         "Tools": ["Git", "Docker", "Firebase", "Vercel", "Playwright"]}
 
 
-P = {}
-P["hero"] = save(hero("Çiğdem Gökdaş", "I study mathematics and build AI agents and mobile apps.", crocus, "çiğdem is Turkish for crocus", frames=5), "hero", (860, 300), (440, 506),
-                 "Çiğdem Gökdaş. I study mathematics and build AI agents and mobile apps. Çiğdem is Turkish for crocus, and a violet crocus opens on a stage under a spotlight.")
-P["path"] = save(path, "path", (860, 312), (440, 706), "My path, as a crocus that grows. 2024: computer engineering at İstinye University. 2025: 42 İstanbul, four weeks of C. Summer 2026: software internship at İşler Teknoloji. Now: mathematics at Yıldız Technical University.")
-P["loves"] = save(loves, "loves", (860, 246), (440, 462), "Four small stages: a magnifying glass over a fingerprint for detective stories, a fairy with a star wand for fairy tales, a clapperboard for film, a painter's palette for art.")
+def stack(s):
+    """What I build with, grouped by job."""
+    night(s); s.text("Tech stack", 28, 50, 26, CREAM, "display", on=NIGHT)
+    cols = 1 if s.mobile else 2; w = (s.w - 56 - 36 * (cols - 1)) / cols; ys = [84] * cols
+    for i, (group, names) in enumerate(STACK.items()):
+        c = i % cols; x0 = 28 + c * (w + 36); y = ys[c]
+        with s.group(**s.rise(i)):
+            s.text(group, x0, y + 12, 14, SAFFRON[0], "bold", on=NIGHT); x, y = x0, y + 24
+            for n in names:
+                pw = s.width(n, 15) + 24
+                if x + pw > x0 + w: x, y = x0, y + 38
+                s.rect(x, y, pw, 30, "#2a1c50", 15, "#6d5aa8", 1); s.text(n, x + 12, y + 20, 15, CREAM, on="#2a1c50"); x += pw + 8
+        ys[c] = y + 30 + 24
+        if c == cols - 1: ys = [max(ys)] * cols
+    s.bottom = max(ys)
 
-Path("README.md").write_text(f"""{P["hero"]}
 
-I spent two years in computer engineering, then moved to mathematics. AI is the reason: mathematics is its language.
+ABOUT = (("Now", "I moved from computer engineering to mathematics for AI. On the mobile team of SKY LAB, my university's computer science club."),
+         ("On the way", "Second place at a Google Developer Group campus hackathon. A health app accepted for pre-incubation. Turkish lip-sync for an open-source 3D avatar library."),
+         ("Looking for", "A place to make things, learn and grow: an internship, a job or a hackathon team."))
 
-{P["path"]}
 
-**Now** I study mathematics in İstanbul and I am on the mobile team of SKY LAB, my university's computer science club.
+def about(s):
+    night(s); n = 1 if s.mobile else 3; w = (s.w - 56 - 32 * (n - 1)) / n; low = y = 40
+    for i, (head, line) in enumerate(ABOUT):
+        x = 28 + (i % n) * (w + 32)
+        if i and n == 1: y = low + 22
+        s.text(head, x, y, 18, SAFFRON[0], "bold", on=NIGHT); yy = y + 28
+        for ln in ty.wrap(line, 15, s.face("body"), w): s.text(ln, x, yy, 15, CREAM, on=NIGHT); yy += 23
+        low = max(low, yy)
+    for ln in ty.wrap("Away from the screen: yoga and anything creative.", 14, s.face("body"), s.w - 56): s.text(ln, 28, low + 18, 14, LILAC, on=NIGHT); low += 20
+    s.bottom = low + 14
 
-**On the way** I came second at a Google Developer Group campus hackathon, got a health app into a pre-incubation programme, and gave an open-source 3D avatar library [its Turkish lip-sync](https://github.com/met4citizen/TalkingHead/pull/179).
 
-{P["loves"]}
+def link(name, url):
+    def draw(s):
+        s.rect(0, 0, s.w, s.h, NIGHT, 22); s.text(name, s.w / 2, 28, 16, CREAM, "bold", "middle", on=NIGHT)
+    return f'<a href="{url}">{save(draw, name.lower(), (160, 44), None, name)}</a>'
 
-**Away from work** I love detective stories, fairy tales, film, flowers and anything made with imagination. Every picture on this page is drawn with code and mathematics.
 
-**I am looking for** a place where I can make things, learn and grow: an internship, a job or a hackathon team. Write to me on [LinkedIn](https://www.linkedin.com/in/cigdemgokdas) in Turkish or English. There is more in my [portfolio](https://cigdem-gokdas.github.io/cigdem-portfolyo/).
-""", encoding="utf-8")
+P = [save(hero("Çiğdem Gökdaş", "I study mathematics and build AI agents and mobile apps.", crocus, "çiğdem is Turkish for crocus", frames=5), "hero", (860, 300), (440, 506),
+          "Çiğdem Gökdaş. I study mathematics and build AI agents and mobile apps. Çiğdem is Turkish for crocus, and a violet crocus opens on a stage under a spotlight."),
+     save(stack, "stack", (860, 436), (440, 698), "Tech stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in STACK.items())),
+     save(path, "path", (860, 312), (440, 706), "My path, as a crocus that grows. 2024: computer engineering at İstinye University. 2025: 42 İstanbul, four weeks of C. Summer 2026: software internship at İşler Teknoloji. Now: mathematics at Yıldız Technical University."),
+     save(about, "about", (860, 248), (440, 450), " ".join(f"{k}: {v}" for k, v in ABOUT) + " Away from the screen: yoga and anything creative."),
+     link("LinkedIn", "https://www.linkedin.com/in/cigdemgokdas") + " " + link("Portfolio", "https://cigdem-gokdas.github.io/cigdem-portfolyo/")]
+Path("README.md").write_text("\n\n".join(P) + "\n", encoding="utf-8")
