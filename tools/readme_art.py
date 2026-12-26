@@ -78,8 +78,8 @@ def link(name, icon, url):
     return f'<a href="{url}">' + re.sub(r"\s*\n\s*", "", save(draw, name.lower(), (150, 46), None, name)) + "</a>"
 
 
-P = [save(hero("Çiğdem Gökdaş", "I study mathematics and build AI agents and mobile apps.", crocus, "çiğdem is Turkish for crocus", frames=5, inks=FLOWER), "hero", (860, 300), (440, 480),
-          "Çiğdem Gökdaş. I study mathematics and build AI agents and mobile apps. Çiğdem is Turkish for crocus, and a violet crocus opens."),
+P = [save(hero("Çiğdem Gökdaş", "", crocus, "çiğdem is Turkish for crocus", frames=5, inks=FLOWER), "hero", (860, 300), (440, 480),
+          "Çiğdem Gökdaş. Çiğdem is Turkish for crocus, and a violet crocus opens."),
      save(stack, "stack", (860, 400), (440, 740), "Tech stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in STACK.items())),
      save(path, "path", (860, 290), (440, 690), "My path, as a crocus that grows. 2024: computer engineering at İstinye University. 2025: 42 İstanbul, four weeks of C. Summer 2026: software internship at İşler Teknoloji. Now: mathematics at Yıldız Technical University."),
      save(about, "about", (860, 270), (440, 530), " ".join(f"{k}: {v}" for k, v in ABOUT) + " Away from the screen: yoga and anything creative."),

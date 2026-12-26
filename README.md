@@ -2,7 +2,7 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
-    <img src="art/hero-light.svg" width="860" alt="Çiğdem Gökdaş. I study mathematics and build AI agents and mobile apps. Çiğdem is Turkish for crocus, and a violet crocus opens.">
+    <img src="art/hero-light.svg" width="860" alt="Çiğdem Gökdaş. Çiğdem is Turkish for crocus, and a violet crocus opens.">
 </picture>
 
 <picture>
