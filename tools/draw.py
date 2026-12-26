@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-OUT = Path(__file__).resolve().parent.parent / "assets"
+OUT = Path(__file__).resolve().parent.parent / "art"
 BG, PANEL, LINE, ART = "#0d1117", "#0d1117", "#3a3557", "#17142a"
 TXT, DIM, NIGHT = "#f4f0ff", "#a8a0c6", "#17142a"
 LILAC, VIOLET, SAFFRON, AMBER, LEAF, ROSE = "#c3a9ff", "#8f6be8", "#ffb02e", "#ffb02e", "#63c390", "#f08fb8"
@@ -149,30 +149,26 @@ def window(w, h, title):
             + "".join(f'<circle cx="{24+i*19}" cy="20" r="5.5" fill="{c}"/>' for i, c in enumerate((ROSE, SAFFRON, LEAF)))
             + text(title, w / 2 + (20 if w < 500 else 0), 25, 13.5, DIM, anchor="middle"))
 
-ROWS = [("study", "Mathematics, Yıldız Technical Uni."), ("roots", "Computer Engineering"), ("city", "İstanbul"),
-        ("builds", "AI agents, talking avatars, voices"), ("speaks", "Turkish, English")]
+ROWS = [("study", "Mathematics, Yıldız Technical Uni."), ("roots", "Computer Engineering"),
+        ("builds", "AI agents, talking avatars, voices"), ("city", "İstanbul")]
 
 def hero(mobile=False):
-    W, H = (440, 880) if mobile else (860, 492)
-    if mobile: fx, fy, cols, rows, cw, ch, px, py = 45, 62, 58, 42, 6.05, 10.2, 26, 548
-    else: fx, fy, cols, rows, cw, ch, px, py = 26, 62, 58, 42, 6.05, 10.2, 412, 116
-    fl, css = flower(fx, fy, cols, rows, cw, ch); po, c2 = pollen(fx + 120, fx + 240, fy + 90, fy + 190, 16); css += c2
+    W, H = (440, 582) if mobile else (860, 336)
+    cols, rows, cw, ch = 54, 34, 5.3, 8.1
+    fx, fy, px, py = (77, 46, 24, 368) if mobile else (44, 50, 372, 100)
+    fl, css = flower(fx, fy, cols, rows, cw, ch); po, c2 = pollen(fx + 95, fx + 200, fy + 60, fy + 130, 14); css += c2
     b = window(W, H, "cigdem@github ~ $ ./bloom") + fl + po
     css += "@keyframes up{from{opacity:0;transform:translateY(8px)}}.u{animation:up .5s ease-out backwards}@keyframes bl{50%{opacity:0}}.c{animation:bl 1.1s step-end infinite}"
-    css += "@keyframes sc{0%{transform:translateY(0);opacity:0}8%,85%{opacity:.5}100%{transform:translateY(410px);opacity:0}}.s{opacity:0;animation:sc 5s linear 3s infinite}"
-    b += f'<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop stop-color="{LILAC}" stop-opacity="0"/><stop offset="1" stop-color="{LILAC}" stop-opacity=".45"/></linearGradient></defs><rect class="s" x="{fx}" y="42" width="352" height="26" fill="url(#sg)"/>'
-    def u(i, s): return f'<g class="u" style="animation-delay:{.3+i*.22:.2f}s">{s}</g>'
-    size = 35 if not mobile else 32
-    b += u(0, text("Çiğdem Gökdaş", px, py, size, TXT, big=True))
-    b += u(1, text("çiğdem", px, py + 36, 16, AMBER, bold=True) + text("[chee-dem] noun: crocus, a flower", px + 68, py + 36, 14.5 if not mobile else 13.6, DIM))
-    b += u(1, text("that comes up through the snow", px + 68, py + 56, 14.5 if not mobile else 13.6, DIM))
-    y = py + 100
+    def u(i, s): return f'<g class="u" style="animation-delay:{.2+i*.15:.2f}s">{s}</g>'
+    b += u(0, text("Çiğdem Gökdaş", px, py, 34 if not mobile else 32, TXT, big=True))
+    f = 14.5 if not mobile else 13.4
+    b += u(1, text("çiğdem", px, py + 34, f, AMBER, bold=True) + text("[chee-dem] crocus, the snow flower", px + 62, py + 34, f, DIM))
+    y = py + 74
     for i, (k, v) in enumerate(ROWS):
-        b += u(2 + i, text(k, px, y, 15.5 if not mobile else 14.5, LILAC, bold=True) + text(v, px + 78 if not mobile else px + 74, y, 15.5 if not mobile else 14.5))
-        y += 31
-    b += u(8, "".join(f'<circle cx="{px+8+i*26}" cy="{y+6}" r="7.5" fill="{c}"/>' for i, c in enumerate((*SHOWN[:5], SAFFRON, LEAF))))
-    b += u(9, text("$", px, y + 50, 16, LEAF, bold=True) + f'<rect class="c" x="{px+18}" y="{y+37}" width="9" height="17" fill="{TXT}"/>')
-    save("hero-mobile.svg" if mobile else "hero.svg", W, H, b, css, "A crocus blooms in a terminal beside an introduction to Çiğdem Gökdaş")
+        f = 15.5 if not mobile else 14.4
+        b += u(2 + i, text(k, px, y, f, LILAC, bold=True) + text(v, px + 76, y, f)); y += 29
+    b += u(7, text("$", px, y + 10, 16, LEAF, bold=True) + f'<rect class="c" x="{px+18}" y="{y-3}" width="9" height="17" fill="{TXT}"/>')
+    save("hero-mobile.svg" if mobile else "hero.svg", W, H, b, css, "A white crocus blooms in a terminal beside an introduction to Çiğdem Gökdaş")
 
 # ---------------------------------------------------------------- toolkit rose
 SKILLS = [("languages", "Python, TypeScript", "Go, Dart"), ("web", "React, Three.js", "Vite, Tailwind"), ("mobile", "Flutter", "React Native"),
@@ -205,12 +201,13 @@ def toolkit(mobile=False):
     save("toolkit-mobile.svg" if mobile else "toolkit.svg", W, H, b, css, "Six-petal rose curve, one petal per skill: " + "; ".join(f"{n}: {a}, {c}" for n, a, c in SKILLS))
 
 # ---------------------------------------------------------------- project cards
-def card(name, title, line1, line2, art, css="", tag="", sky=ART):
-    W, H = 420, 266
-    b = f'<defs><clipPath id="k"><rect x="2" y="2" width="416" height="262" rx="14"/></clipPath></defs><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="14" fill="{PANEL}" stroke="{LINE}" stroke-width="2"/><g clip-path="url(#k)"><rect width="420" height="166" fill="{sky}"/>{art}<rect y="166" width="420" height="100" fill="{PANEL}"/></g>'
-    b += text(title, 20, 199, 18.5, TXT, big=True) + text(line1, 20, 225, 14, DIM) + text(line2, 20, 245, 14, DIM) + arrow(398, 193, VIOLET)
-    if tag: w = width(tag, 12.5) + 22; b += f'<rect x="{404-w:.0f}" y="14" width="{w:.0f}" height="25" rx="12.5" fill="{SAFFRON}"/>' + text(tag, 404 - w / 2, 31, 12.5, NIGHT, bold=True, anchor="middle")
-    save(name + ".svg", W, H, b, css, f"{title}: {line1} {line2}")
+def card(name, title, line, art, css="", tag="", sky=ART):
+    W, H, k = 280, 170, 280 / 420
+    if tag: w = width(tag, 16) + 26; art += f'<rect x="{406-w:.0f}" y="12" width="{w:.0f}" height="30" rx="15" fill="{SAFFRON}"/>' + text(tag, 406 - w / 2, 33, 16, NIGHT, bold=True, anchor="middle")
+    b = (f'<defs><clipPath id="k"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="12"/></clipPath></defs><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="13" fill="{PANEL}" stroke="{LINE}" stroke-width="2"/>'
+         f'<g clip-path="url(#k)"><g transform="scale({k:.4f})"><rect width="420" height="166" fill="{sky}"/>{art}</g><rect x="2" y="110.7" width="{W-4}" height="58" fill="{PANEL}"/></g>')
+    b += text(title, 14, 135, 15, TXT, big=True) + text(line, 14, 155, 12.2, DIM) + arrow(264, 130, VIOLET)
+    save(name + ".svg", W, H, b, css, f"{title}: {line}")
 
 def cards():
     head = "M0-46C27-46 36-24 34 0C32 24 16 42 0 42C-16 42-32 24-34 0C-36-24-27-46 0-46Z"
@@ -219,13 +216,13 @@ def cards():
     a = (f'<g transform="translate(105 84) rotate(-5)"><rect x="-54" y="-68" width="108" height="134" rx="5" fill="#fff" stroke="{LINE}" stroke-width="2"/><rect x="-46" y="-60" width="92" height="100" fill="#cdb8ff"/><g transform="translate(0 -2) scale(.78)"><path d="M-46 54Q0 28 46 54Z" fill="#6243b8"/><path d="{head}" fill="#ffd9bd"/><path d="{hair}" fill="#4a2c2a"/><circle cx="-13" cy="0" r="3.4" fill="{NIGHT}"/><circle cx="13" cy="0" r="3.4" fill="{NIGHT}"/><path d="M-9 20Q0 27 9 20" stroke="{NIGHT}" stroke-width="3" fill="none"/></g></g>'
          f'<path d="M180 84H232M220 72L234 84L220 96" stroke="{SAFFRON}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
          f'<g transform="translate(312 88)"><g class="n"><path d="M-60 80Q-52 50 0 48Q52 50 60 80Z" fill="#5b36b8"/><path d="{head}" fill="#8f6be8"/><g stroke="#d9c8ff" stroke-width="1.3" opacity=".75">{mesh}</g><path d="{hair}" fill="#3a2378" stroke="{LILAC}" stroke-width="1.3"/><g class="e"><circle cx="-13" cy="0" r="4.4" fill="#fff"/><circle cx="13" cy="0" r="4.4" fill="#fff"/></g><ellipse class="m" cx="0" cy="22" rx="9" ry="6" fill="{SAFFRON}"/></g></g>')
-    card("photo2avatar", "photo2avatar", "One photo in, a 3D avatar", "that talks and moves out", a,
+    card("photo2avatar", "photo2avatar", "a photo becomes a talking avatar", a,
          "@keyframes m{0%,100%{transform:scale(1,.3)}30%{transform:scale(.8,1.2)}60%{transform:scale(1.1,.6)}}.m{transform-origin:0 22px;animation:m .7s ease-in-out infinite}@keyframes e{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}.e{animation:e 4s infinite}@keyframes n{50%{transform:rotate(4deg) translateY(-2px)}}.n{animation:n 5s ease-in-out infinite}")
     a, r = "", random.Random(5)
     for i in range(33):
         env = math.exp(-((i - 16) / 9) ** 2); h = 14 + 104 * env * r.uniform(.45, 1); col = SAFFRON if i in (15, 16, 17) else SHOWN[1 + abs(i - 16) // 5 if abs(i - 16) < 15 else 4]
         a += f'<rect class="v" x="{27+i*11.2:.1f}" y="{83-h/2:.1f}" width="6.4" height="{h:.0f}" rx="3.2" fill="{col}" style="animation-delay:-{r.uniform(0,2):.2f}s;animation-duration:{r.uniform(.8,1.5):.2f}s"/>'
-    card("voice2avatar", "voice2avatar", "Reads text aloud and, with your", "consent, chats in your own voice", a, ".v{transform-box:fill-box;transform-origin:center;animation:v 1s ease-in-out infinite alternate}@keyframes v{from{transform:scaleY(.35)}}")
+    card("voice2avatar", "voice2avatar", "AI that chats in your own voice", a, ".v{transform-box:fill-box;transform-origin:center;animation:v 1s ease-in-out infinite alternate}@keyframes v{from{transform:scaleY(.35)}}")
     rooms = [(210, 34), (150, 52), (272, 54), (96, 76), (206, 78), (326, 80), (58, 112), (142, 108), (276, 112), (364, 114)]
     a = "".join(f'<circle cx="{r.randint(5,415)}" cy="{r.randint(5,120)}" r="1.2" fill="#a99cce"/>' for _ in range(40))
     a += '<g stroke="#4b3560" fill="none" stroke-linecap="round"><path d="M210 170V50" stroke-width="17"/>' + "".join(f'<path d="M210 {min(160,y+44)}Q{(210+x)/2:.0f} {y+34} {x} {y+15}" stroke-width="7"/>' for x, y in rooms if abs(x - 210) > 8) + '</g>'
@@ -233,7 +230,7 @@ def cards():
         a += f'<path d="M{x-21} {y}L{x} {y-19}L{x+21} {y}Z" fill="{INK[2+i%3]}"/><rect x="{x-15}" y="{y}" width="30" height="21" rx="3" fill="#33264f"/><circle class="l" cx="{x}" cy="{y+10}" r="6.5" fill="{SAFFRON}" style="animation-delay:-{i*.63:.2f}s"/>'
     wing = f'<g class="wg"><ellipse cx="-7" cy="-3" rx="8" ry="4" fill="#fff" opacity=".85" transform="rotate(28 -7 -3)"/><ellipse cx="7" cy="-3" rx="8" ry="4" fill="#fff" opacity=".85" transform="rotate(-28 7 -3)"/></g><circle r="4.2" fill="{ROSE}"/><circle r="10" fill="{ROSE}" opacity=".25"/>'
     a += f'<g class="fa">{wing}</g><g class="fb">{wing}</g>'
-    card("agent-office", "AI Agent Office", "Ten AI agents as ten fairies,", "each with a room in one big tree", a,
+    card("agent-office", "AI Agent Office", "ten agents as ten fairies", a,
          "@keyframes l{0%,100%{opacity:1}50%{opacity:.35}}.l{animation:l 4s ease-in-out infinite}.wg{transform:scaleY(1);animation:wg .22s linear infinite alternate}@keyframes wg{to{transform:scaleY(.4)}}.fa{transform:translate(178px,30px);animation:fa 13s ease-in-out infinite}@keyframes fa{0%,100%{transform:translate(178px,30px)}25%{transform:translate(96px,42px)}50%{transform:translate(40px,82px)}75%{transform:translate(180px,90px)}}.fb{transform:translate(300px,36px);animation:fb 11s ease-in-out infinite}@keyframes fb{0%,100%{transform:translate(300px,36px)}33%{transform:translate(380px,84px)}66%{transform:translate(240px,98px)}}", sky=NIGHT)
     sky = "M0 166V126H26V112H50V122H72V104Q92 78 112 104V120H124V60L128 46L132 60V120H150V100Q190 52 230 100V120H244V60L248 46L252 60V120H276V108H300V118H322V84H330L340 62L350 84H358V118H384V108H420V166Z"
     wins = "".join(f'<rect x="{x}" y="{y}" width="5" height="8" fill="{SAFFRON}"/>' for x, y in ((34, 126), (86, 122), (182, 118), (200, 134), (284, 126), (338, 98), (396, 126), (308, 138)))
@@ -241,34 +238,34 @@ def cards():
     rain = "".join(f'<path class="r" d="M{r.randint(0,430)} {r.randint(-10,110)}l-5 18" style="animation-delay:-{r.random():.2f}s"/>' for _ in range(34))
     a = (f'<circle cx="352" cy="38" r="15" fill="#e9defc" opacity=".8"/><path d="{sky}" fill="#33264f"/><g stroke="#a99cce" stroke-width="1.3" opacity=".6">{rain}</g><defs><clipPath id="z"><circle class="g" cx="0" cy="0" r="40"/></clipPath></defs>'
          f'<g clip-path="url(#z)"><rect width="420" height="166" fill="#3a2a1a"/><path d="{sky}" fill="#8f6be8"/>{wins}{dots}</g><g class="g"><circle r="40" fill="none" stroke="{SAFFRON}" stroke-width="6"/><path d="M29 29L58 58" stroke="{SAFFRON}" stroke-width="10" stroke-linecap="round"/></g>')
-    card("sherlockai", "SherlockAi", "A detective game in old İstanbul:", "question suspects, crack AI cases", a,
+    card("sherlockai", "SherlockAi", "solve AI cases in old İstanbul", a,
          ".g{transform:translate(190px,92px);animation:g 12s ease-in-out infinite}@keyframes g{0%,100%{transform:translate(80px,112px)}30%{transform:translate(190px,92px)}60%{transform:translate(340px,96px)}80%{transform:translate(250px,116px)}}.r{animation:r .8s linear infinite}@keyframes r{from{transform:translate(8px,-28px)}to{transform:translate(-8px,28px)}}", sky=NIGHT)
     a = "".join(f'<circle class="q" cx="210" cy="84" r="{r0}" fill="none" stroke="{LILAC}" stroke-width="2.5" style="animation-delay:-{i*1.33:.2f}s"/>' for i, r0 in enumerate((44, 44, 44)))
     a += f'<rect x="176" y="24" width="68" height="120" rx="13" fill="{PANEL}" stroke="{LILAC}" stroke-width="3"/><path class="h" d="M210 104C184 86 188 64 201 64C207 64 210 70 210 73C210 70 213 64 219 64C232 64 236 86 210 104Z" fill="{ROSE}"/>'
     for i, (x, y, s) in enumerate(((22, 28, "Where was I?"), (268, 64, "Making tea."), (22, 100, "My pills?"), (268, 122, "Taken at 9."))):
         w = width(s, 13.5) + 22; c = "#33264f" if x < 200 else "#5b36b8"
         a += f'<g class="t{i}"><rect x="{x}" y="{y-20}" width="{w:.0f}" height="30" rx="15" fill="{c}"/>{text(s, x+11, y, 13.5)}</g>'
-    card("myosa", "Myosa", "A patient voice companion for", "people living with Alzheimer's", a,
+    card("myosa", "Myosa", "a voice companion for Alzheimer's", a,
          "@keyframes q{from{transform:scale(1);opacity:.7}to{transform:scale(3.4);opacity:0}}.q{transform-origin:210px 84px;animation:q 4s linear infinite}@keyframes h{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}}.h{transform-origin:210px 84px;animation:h 1.4s infinite}" + "".join(f".t{i}{{animation:t{i} 9s infinite}}@keyframes t{i}{{0%,{4+i*14}%{{opacity:0}}{8+i*14}%,94%{{opacity:1}}100%{{opacity:0}}}}" for i in range(4)))
     curve = "M30 138C80 130 100 96 140 104S200 60 240 72S320 34 392 48"; twin = "M30 146C80 142 104 112 140 116S200 76 240 84S320 48 392 58"
     a = "".join(f'<path d="M30 {y}H392" stroke="{LINE}" stroke-dasharray="2 7"/>' for y in (40, 72, 104, 136))
     a += f'<path class="d" pathLength="1" d="{curve}" fill="none" stroke="{SAFFRON}" stroke-width="4.5" stroke-linecap="round"/><path class="d d2" pathLength="1" d="{twin}" fill="none" stroke="{LILAC}" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>'
     a += "".join(f'<circle cx="{x}" cy="{y}" r="6" fill="{BG}" stroke="{SAFFRON}" stroke-width="3"/>' for x, y in ((140, 104), (240, 72)))
     a += text("student", 34, 34, 14, AMBER, bold=True) + text("digital twin", 110, 34, 14, LILAC, bold=True)
-    card("isleyen", "İşleyen", "Builds a digital twin of how", "each student learns from exams", a, ".d{stroke-dasharray:1;animation:d 7s ease-in-out infinite}.d2{animation-delay:.35s}@keyframes d{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}", "2nd place")
+    card("isleyen", "İşleyen", "an exam twin for each student", a, ".d{stroke-dasharray:1;animation:d 7s ease-in-out infinite}.d2{animation-delay:.35s}@keyframes d{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}", "2nd place")
     a, y = "", 104
     for i in range(24):
         o = y; y = max(40, min(128, y + r.uniform(-19, 15))); up = y < o; t, h = min(o, y), max(5, abs(o - y))
         a += f'<g class="k" style="animation-delay:{i*.09:.2f}s"><path d="M{35+i*15} {t-9:.0f}V{t+h+9:.0f}" stroke="{LEAF if up else ROSE}" stroke-width="1.8"/><rect x="{30+i*15}" y="{t:.0f}" width="10" height="{h:.0f}" rx="1.5" fill="{LEAF if up else ROSE}"/></g>'
     a += f'<path d="M20 146H400" stroke="{SAFFRON}" stroke-width="2.5" stroke-dasharray="9 6"/>' + text("risk limit", 398, 160, 12.5, AMBER, bold=True, anchor="end")
-    card("aura", "AURA", "A trading agent: AI questions the", "idea, fixed rules have the last word", a, ".k{animation:k .4s ease-out backwards}@keyframes k{from{opacity:0;transform:translateY(12px)}}")
+    card("aura", "AURA", "AI proposes, fixed rules decide", a, ".k{animation:k .4s ease-out backwards}@keyframes k{from{opacity:0;transform:translateY(12px)}}")
     shirt = "M-24-22L-9-30Q0-20 9-30L24-22L34-4L22 3L20-4V32H-20V-4L-22 3L-34-4Z"
     trous = "M-17-30H17L21 32H5L0-6L-5 32H-21Z"; dress = "M-13-32L-6-22H6L13-32L15-8L28 32H-28L-15-8Z"
     a = f'<path d="M30 30H390" stroke="{DIM}" stroke-width="5" stroke-linecap="round"/>'
     for i, (sh, c) in enumerate(((shirt, LILAC), (trous, "#6243b8"), (dress, ROSE), (shirt, SAFFRON), (trous, LEAF))):
         x = 66 + i * 72; a += f'<g style="transform-origin:{x}px 30px;animation-delay:-{i*.7:.1f}s" class="b"><path d="M{x} 26V44L{x-20} 58H{x+20}L{x} 44" fill="none" stroke="{DIM}" stroke-width="2.5" stroke-linejoin="round"/><path transform="translate({x} 90)" d="{sh}" fill="{c}"/></g>'
     a += f'<rect class="x" x="28" y="44" width="76" height="92" rx="9" fill="none" stroke="{TXT}" stroke-width="3" stroke-dasharray="16 9"/>'
-    card("ne-giysem", "Ne Giysem?", "\"What do I wear?\" Tags your", "wardrobe and suggests outfits", a, ".b{animation:b 4s ease-in-out infinite}@keyframes b{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}.x{animation:x 8s infinite}@keyframes x{0%,18%,100%{transform:translateX(0)}25%,43%{transform:translateX(216px)}50%,68%{transform:translateX(144px)}75%,93%{transform:translateX(288px)}}")
+    card("ne-giysem", "Ne Giysem?", "an AI that picks your outfit", a, ".b{animation:b 4s ease-in-out infinite}@keyframes b{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}.x{animation:x 8s infinite}@keyframes x{0%,18%,100%{transform:translateX(0)}25%,43%{transform:translateX(216px)}50%,68%{transform:translateX(144px)}75%,93%{transform:translateX(288px)}}")
 
 NOTES = [("Machines with a face", "I build avatars that talk,", "voices that sound like you", "and teams of AI agents."),
          ("Math underneath", "I study mathematics. The", "flower below is one line of", "it: r = |cos 3θ|"),
@@ -288,6 +285,13 @@ def about(mobile=False):
         for k, l in enumerate(ls): b += text(l, x + 138, y + 64 + k * 23, 14.5, DIM)
     save("about-mobile.svg" if mobile else "about.svg", W, H, b, css, " ".join(" ".join(n) + "." for n in NOTES))
 
+def talkinghead():
+    h = f'<g class="n"><path d="M-66 92Q-58 52 0 50Q58 52 66 92Z" fill="#5b36b8"/><path d="M-44 6C-50-44-26-64 0-64C26-64 50-44 44 6L40 30H-40Z" fill="#5a3fb0"/><path d="M0-48C28-48 36-24 34 0C32 26 16 44 0 44C-16 44-32 26-34 0C-36-24-28-48 0-48Z" fill="#a988f5"/><path d="M-36-8C-30-32-8-38 6-40C22-36 32-26 36-8C38-42 20-56 0-56C-20-56-38-42-36-8Z" fill="#5a3fb0"/><circle cx="-13" cy="-2" r="4.6" fill="{NIGHT}"/><circle cx="13" cy="-2" r="4.6" fill="{NIGHT}"/><ellipse class="m" cy="22" rx="10" ry="7" fill="{NIGHT}"/></g>'
+    a = f'<g transform="translate(120 78)">{h}</g>'
+    for i, (w, x, y) in enumerate((("Merhaba!", 210, 34), ("Nasılsın?", 236, 78), ("Görüşürüz!", 210, 122))):
+        ww = width(w, 19) + 30; a += f'<g class="t" style="animation-delay:{i*.9:.1f}s"><rect x="{x}" y="{y-22}" width="{ww:.0f}" height="36" rx="18" fill="{("#5b36b8", "#33264f", "#5b36b8")[i]}"/>{text(w, x+15, y+3, 19)}</g>'
+    card("talkinghead", "TalkingHead", "Turkish lip-sync for a 3D head", a, "@keyframes m{0%,100%{transform:scale(1,.3)}35%{transform:scale(.75,1.2)}65%{transform:scale(1.1,.6)}}.m{transform-box:fill-box;transform-origin:center;animation:m .7s ease-in-out infinite}@keyframes n{50%{transform:rotate(3deg)}}.n{animation:n 4s ease-in-out infinite}@keyframes t{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}.t{animation:t 7s infinite}")
+
 def buttons():
     icons = {"portfolio": f'<path d="M20 34L34 20L48 34M25 31V48H43V31" fill="none" stroke="{SAFFRON}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>',
              "linkedin": f'<circle cx="34" cy="26" r="7" fill="{SAFFRON}"/><path d="M20 47Q21 36 34 36T48 47Z" fill="{SAFFRON}"/>',
@@ -298,4 +302,4 @@ def buttons():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    hero(); hero(True); about(); about(True); toolkit(); toolkit(True); cards(); buttons()
+    hero(); hero(True); about(); about(True); toolkit(); toolkit(True); cards(); talkinghead(); buttons()

@@ -1,4 +1,4 @@
-"""Adds a visitor's crocus to garden/visitors.json and redraws assets/garden.svg.
+"""Adds a visitor's crocus to garden/visitors.json and redraws art/garden.svg.
 
     PLANTER=some-login python tools/plant.py     (no PLANTER: only redraw)
 
@@ -8,7 +8,7 @@ import json, os, random, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA, SVG, SHOWN = ROOT / "garden/visitors.json", ROOT / "assets/garden.svg", 24
+DATA, SVG, SHOWN = ROOT / "garden/visitors.json", ROOT / "art/garden.svg", 24
 COLORS = [("#8f6be8", "#cdb8ff"), ("#6243b8", "#a988f5"), ("#d9c8ff", "#f7f2ff"), ("#e0a11f", "#ffd27a"), ("#c96a9a", "#f5b3d0")]
 
 def flower(x, y, s, seed, name=""):
