@@ -270,6 +270,24 @@ def cards():
     a += f'<rect class="x" x="28" y="44" width="76" height="92" rx="9" fill="none" stroke="{TXT}" stroke-width="3" stroke-dasharray="16 9"/>'
     card("ne-giysem", "Ne Giysem?", "\"What do I wear?\" Tags your", "wardrobe and suggests outfits", a, ".b{animation:b 4s ease-in-out infinite}@keyframes b{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}.x{animation:x 8s infinite}@keyframes x{0%,18%,100%{transform:translateX(0)}25%,43%{transform:translateX(216px)}50%,68%{transform:translateX(144px)}75%,93%{transform:translateX(288px)}}")
 
+NOTES = [("Machines with a face", "I build avatars that talk,", "voices that sound like you", "and teams of AI agents."),
+         ("Math underneath", "I study mathematics. The", "flower below is one line of", "it: r = |cos 3θ|"),
+         ("Built in a weekend", "Hackathons: an Alzheimer's", "companion, a trading agent,", "an exam twin (2nd place)."),
+         ("Open source", "I wrote Turkish lip-sync for", "TalkingHead, an open-source", "talking 3D head.")]
+def about(mobile=False):
+    W, H = (440, 706) if mobile else (860, 372); b = window(W, H, "cat about.txt")
+    css = "@keyframes m{0%,100%{transform:scale(1,.3)}40%{transform:scale(1,1.2)}}.m{transform-box:fill-box;transform-origin:center;animation:m .8s ease-in-out infinite}@keyframes w{from{opacity:.15}}.w{animation:w .8s ease-in-out infinite alternate}@keyframes r{to{transform:rotate(360deg)}}.r{animation:r 24s linear infinite}@keyframes s{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.s{transform-origin:0 -44px;animation:s 3s ease-in-out infinite}@keyframes b{50%{transform:translateY(-5px)}}.b{animation:b 3s ease-in-out infinite}"
+    head = f'<path d="M-30-6C-38-34-20-50 0-50C20-50 38-34 30-6Z" fill="#3a2378"/><path d="M0-40C22-40 28-20 27 0C25 18 13 32 0 32C-13 32-25 18-27 0C-28-20-22-40 0-40Z" fill="{VIOLET}"/><path d="M-28-6C-22-24-8-30 4-31C16-28 24-20 28-6C30-34 16-46 0-46C-16-46-30-34-28-6Z" fill="#3a2378"/><circle cx="-10" cy="0" r="3.6" fill="#fff"/><circle cx="10" cy="0" r="3.6" fill="#fff"/><ellipse class="m" cy="17" rx="7" ry="5" fill="{SAFFRON}"/>'
+    waves = "".join(f'<path class="w" style="animation-delay:{i*.2}s" d="M{34+i*9} {-6-i*5}Q{40+i*11} 8 {34+i*9} {22+i*5}" fill="none" stroke="{SAFFRON}" stroke-width="4" stroke-linecap="round"/>' for i in range(2))
+    ro = f'<g class="r"><path d="{rose(0,0,46)}" fill="{VIOLET}" fill-opacity=".35" stroke="{LILAC}" stroke-width="2.5"/><circle r="5" fill="{SAFFRON}"/></g>'
+    medal = f'<g class="s"><path d="M-22-46L-6-4H8L-6-46ZM22-46L6-4H-8L6-46Z" fill="{VIOLET}"/><circle cy="14" r="26" fill="{SAFFRON}"/><circle cy="14" r="19" fill="none" stroke="#fff" stroke-width="2.5"/>' + text("2", 0, 23, 24, NIGHT, big=True, anchor="middle") + "</g>"
+    bub = f'<g class="b"><path d="M-44-32H44Q52-32 52-24V12Q52 20 44 20H4L-14 40V20H-44Q-52 20-52 12V-24Q-52-32-44-32Z" fill="{VIOLET}"/>' + text("Merhaba!", 0, -1, 17.5, "#fff", bold=True, anchor="middle") + "</g>"
+    for i, ((t, *ls), ic) in enumerate(zip(NOTES, (head + waves, ro, medal, bub))):
+        x, y = (20, 56 + i * 160) if mobile else (22 + (i % 2) * 412, 58 + (i // 2) * 152); w = 400 if mobile else 402
+        b += f'<rect x="{x}" y="{y}" width="{w}" height="{146 if mobile else 140}" rx="12" fill="{ART}"/><g transform="translate({x+66} {y+74})">{ic}</g>' + text(t, x + 138, y + 36, 16, big=True)
+        for k, l in enumerate(ls): b += text(l, x + 138, y + 64 + k * 23, 14.5, DIM)
+    save("about-mobile.svg" if mobile else "about.svg", W, H, b, css, " ".join(" ".join(n) + "." for n in NOTES))
+
 def buttons():
     icons = {"portfolio": f'<path d="M20 34L34 20L48 34M25 31V48H43V31" fill="none" stroke="{SAFFRON}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>',
              "linkedin": f'<circle cx="34" cy="26" r="7" fill="{SAFFRON}"/><path d="M20 47Q21 36 34 36T48 47Z" fill="{SAFFRON}"/>',
@@ -280,4 +298,4 @@ def buttons():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    hero(); hero(True); toolkit(); toolkit(True); cards(); buttons()
+    hero(); hero(True); about(); about(True); toolkit(); toolkit(True); cards(); buttons()
