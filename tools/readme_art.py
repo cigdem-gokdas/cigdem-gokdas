@@ -1,5 +1,5 @@
 """Draws the pictures of my profile: python3 tools/readme_art.py"""
-import math, os
+import math, os, re
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent.parent)
 from readme_style import *
@@ -29,15 +29,12 @@ def crocus(t=1, h=1):
 
 def path(s):
     """My path, as one flower that keeps growing."""
-    night(s); step = [("2024", "Computer engineering", "İstinye University", .0, .12), ("2025", "42 İstanbul", "four weeks of C", 0, .45), ("Summer 2026", "Software internship", "İşler Teknoloji", .4, .75), ("Now", "Mathematics", "Yıldız Technical", 1, 1)]
+    step = [("2024", "Computer engineering", "İstinye University", .0, .12), ("2025", "42 İstanbul", "four weeks of C", 0, .45), ("Summer 2026", "Software internship", "İşler Teknoloji", .4, .75), ("Now", "Mathematics", "Yıldız Technical", 1, 1)]
     for i, (when, what, where, t, h) in enumerate(step):
-        if s.mobile: b = (20, 14 + i * 172, 170, 164); tx, ty_, a, lim = 206, b[1] + 74, "start", 214
-        else: b = (22 + i * 206, 14, 198, 200); tx, ty_, a, lim = b[0] + 99, 246, "middle", 196
-        c, floor = b[0] + b[2] / 2, b[1] + b[3] - 12
-        s.path([(c - b[2] * .12, b[1] - 14), (c + b[2] * .12, b[1] - 14), (c + b[2] * .42, floor), (c - b[2] * .42, floor)], LAMP, close=True, opacity=.1)
-        s.path([(c + b[2] * .44 * math.cos(j * math.pi / 20), floor + 7 * math.sin(j * math.pi / 20)) for j in range(40)], LAMP, close=True, opacity=.16)
-        with s.group(**s.rise(i * 3)): M.draw_halftone(s, crocus(t, h), (b[0] + 14, b[1] + 4, b[2] - 28, b[3] - 12), cell=3.9, colors=INKS, paper=NIGHT)
-        s.text(when, tx, ty_, 14, SAFFRON[0], "bold", a, on=NIGHT); s.text(what, tx, ty_ + 25, 17, CREAM, "bold", a, limit=lim, on=NIGHT); s.text(where, tx, ty_ + 48, 14, LILAC, "body", a, limit=lim, on=NIGHT)
+        if s.mobile: b = (4, 4 + i * 172, 170, 164); tx, y, a, lim = 196, b[1] + 74, "start", 240
+        else: b = (8 + i * 215, 4, 198, 200); tx, y, a, lim = b[0] + 99, 232, "middle", 206
+        dots(s, lambda _, t=t, h=h: crocus(t, h), (b[0] + 10, b[1], b[2] - 20, b[3]), FLOWER, cell=3.7)
+        say(s, when, tx, y, 14, "glow", "bold", a); say(s, what, tx, y + 25, 17, "ink", "bold", a, limit=lim); say(s, where, tx, y + 48, 14, "dim", "body", a, limit=lim)
 
 
 STACK = {"Languages": ["Python", "TypeScript", "JavaScript", "Dart", "Go", "C", "C++"],
@@ -48,21 +45,16 @@ STACK = {"Languages": ["Python", "TypeScript", "JavaScript", "Dart", "Go", "C", 
          "Tools": ["Git", "Docker", "Firebase", "Vercel", "Playwright"]}
 
 
+ICON = dict(zip(STACK, ("laptop", "phone", "browser", "spark", "data", "gear")))
+
+
 def stack(s):
-    """What I build with, grouped by job."""
-    night(s); s.text("Tech stack", 28, 50, 26, CREAM, "display", on=NIGHT)
-    cols = 1 if s.mobile else 2; w = (s.w - 56 - 36 * (cols - 1)) / cols; ys = [84] * cols
+    """What I build with, grouped by job: a small drawing and plain words."""
+    say(s, "Tech stack", 4, 34, 28, "ink", "display"); cols = 1 if s.mobile else 2; w = s.w / cols
     for i, (group, names) in enumerate(STACK.items()):
-        c = i % cols; x0 = 28 + c * (w + 36); y = ys[c]
-        with s.group(**s.rise(i)):
-            s.text(group, x0, y + 12, 14, SAFFRON[0], "bold", on=NIGHT); x, y = x0, y + 24
-            for n in names:
-                pw = s.width(n, 15) + 24
-                if x + pw > x0 + w: x, y = x0, y + 38
-                s.rect(x, y, pw, 30, "#2a1c50", 15, "#6d5aa8", 1); s.text(n, x + 12, y + 20, 15, CREAM, on="#2a1c50"); x += pw + 8
-        ys[c] = y + 30 + 24
-        if c == cols - 1: ys = [max(ys)] * cols
-    s.bottom = max(ys)
+        x, y = (i % cols) * w, 62 + (i // cols) * 112
+        thing(s, ICON[group], x + 40, y + 44, 1.1); say(s, group, x + 92, y + 22, 15, "glow", "bold")
+        for j, ln in enumerate(ty.wrap(" · ".join(names), 17, s.face("body"), w - 104)): say(s, ln.strip(" ·"), x + 92, y + 48 + j * 25, 17)
 
 
 ABOUT = (("Now", "I moved from computer engineering to mathematics for AI. On the mobile team of SKY LAB, my university's computer science club."),
@@ -71,27 +63,25 @@ ABOUT = (("Now", "I moved from computer engineering to mathematics for AI. On th
 
 
 def about(s):
-    night(s); n = 1 if s.mobile else 3; w = (s.w - 56 - 32 * (n - 1)) / n; low = y = 40
-    for i, (head, line) in enumerate(ABOUT):
-        x = 28 + (i % n) * (w + 32)
-        if i and n == 1: y = low + 22
-        s.text(head, x, y, 18, SAFFRON[0], "bold", on=NIGHT); yy = y + 28
-        for ln in ty.wrap(line, 15, s.face("body"), w): s.text(ln, x, yy, 15, CREAM, on=NIGHT); yy += 23
+    n = 1 if s.mobile else 3; w = (s.w - 8 - 36 * (n - 1)) / n; y = low = 4
+    for i, ((head, line), icon) in enumerate(zip(ABOUT, ("book", "medal", "chat"))):
+        x = 4 + (i % n) * (w + 36)
+        if i and n == 1: y = low + 14
+        thing(s, icon, x + 27, y + 32, .9); say(s, head, x + 68, y + 38, 19, "ink", "bold"); yy = y + 88
+        for ln in ty.wrap(line, 16, s.face("body"), w): say(s, ln, x, yy, 16, "dim"); yy += 24
         low = max(low, yy)
-    for ln in ty.wrap("Away from the screen: yoga and anything creative.", 14, s.face("body"), s.w - 56): s.text(ln, 28, low + 18, 14, LILAC, on=NIGHT); low += 20
-    s.bottom = low + 14
+    for ln in ty.wrap("Away from the screen: yoga and anything creative.", 14, s.face("body"), s.w - 8): say(s, ln, 4, low + 18, 14, "glow"); low += 20
 
 
-def link(name, url):
-    def draw(s):
-        s.rect(0, 0, s.w, s.h, NIGHT, 22); s.text(name, s.w / 2, 28, 16, CREAM, "bold", "middle", on=NIGHT)
-    return f'<a href="{url}">{save(draw, name.lower(), (160, 44), None, name)}</a>'
+def link(name, icon, url):
+    def draw(s): thing(s, icon, 24, 23, .62); say(s, name, 52, 29, 17, "ink", "bold")
+    return f'<a href="{url}">' + re.sub(r"\s*\n\s*", "", save(draw, name.lower(), (150, 46), None, name)) + "</a>"
 
 
-P = [save(hero("Çiğdem Gökdaş", "I study mathematics and build AI agents and mobile apps.", crocus, "çiğdem is Turkish for crocus", frames=5), "hero", (860, 300), (440, 506),
-          "Çiğdem Gökdaş. I study mathematics and build AI agents and mobile apps. Çiğdem is Turkish for crocus, and a violet crocus opens on a stage under a spotlight."),
-     save(stack, "stack", (860, 436), (440, 698), "Tech stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in STACK.items())),
-     save(path, "path", (860, 312), (440, 706), "My path, as a crocus that grows. 2024: computer engineering at İstinye University. 2025: 42 İstanbul, four weeks of C. Summer 2026: software internship at İşler Teknoloji. Now: mathematics at Yıldız Technical University."),
-     save(about, "about", (860, 248), (440, 450), " ".join(f"{k}: {v}" for k, v in ABOUT) + " Away from the screen: yoga and anything creative."),
-     link("LinkedIn", "https://www.linkedin.com/in/cigdemgokdas") + " " + link("Portfolio", "https://cigdem-gokdas.github.io/cigdem-portfolyo/")]
+P = [save(hero("Çiğdem Gökdaş", "I study mathematics and build AI agents and mobile apps.", crocus, "çiğdem is Turkish for crocus", frames=5, inks=FLOWER), "hero", (860, 300), (440, 480),
+          "Çiğdem Gökdaş. I study mathematics and build AI agents and mobile apps. Çiğdem is Turkish for crocus, and a violet crocus opens."),
+     save(stack, "stack", (860, 400), (440, 740), "Tech stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in STACK.items())),
+     save(path, "path", (860, 290), (440, 690), "My path, as a crocus that grows. 2024: computer engineering at İstinye University. 2025: 42 İstanbul, four weeks of C. Summer 2026: software internship at İşler Teknoloji. Now: mathematics at Yıldız Technical University."),
+     save(about, "about", (860, 270), (440, 530), " ".join(f"{k}: {v}" for k, v in ABOUT) + " Away from the screen: yoga and anything creative."),
+     link("LinkedIn", "chat", "https://www.linkedin.com/in/cigdemgokdas") + " " + link("Portfolio", "house", "https://cigdem-gokdas.github.io/cigdem-portfolyo/")]
 Path("README.md").write_text("\n\n".join(P) + "\n", encoding="utf-8")
