@@ -1,0 +1,29 @@
+# Opening an issue titled "plant" adds that visitor's crocus to the garden.
+name: plant a crocus
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency: garden
+jobs:
+  plant:
+    if: github.event.issue.title == 'plant'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PLANTER: ${{ github.event.issue.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/plant.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add garden/visitors.json assets/garden.svg
+          git diff --cached --quiet || { git commit -m "A new crocus in the garden"; git push; }
+      - run: gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --comment "Your crocus is planted. It shows up in the garden within a few minutes. Thank you for stopping by!"
