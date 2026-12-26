@@ -20,7 +20,7 @@ def flower(x, y, s, seed, name=""):
             f'<path d="M0 0C-20 -4 -27 -22 -22 -37C-10 -30 -3 -16 0 0ZM0 0C20 -4 27 -22 22 -37C10 -30 3 -16 0 0Z" fill="{l}"/><path d="M0 0C-10 -4 -12 -17 -6 -25C-1 -20 1 -20 6 -25C12 -17 10 -4 0 0Z" fill="{d}"/></g></g></g>')
 
 def draw(names):
-    r = random.Random(11); rows = max(1, -(-min(len(names), SHOWN) // 8)); W, H = 860, 330 + 88 * (rows - 1)
+    r = random.Random(11); rows = max(1, -(-min(len(names), SHOWN) // 8)); W, H = 860, 330 + 112 * (rows - 1)
     snow = "".join(f'<circle class="s" cx="{r.randint(0,W)}" cy="-6" r="{r.uniform(1.2,3):.1f}" style="animation-delay:-{r.uniform(0,14):.1f}s;animation-duration:{r.uniform(9,16):.1f}s"/>' for _ in range(46))
     b = (f'<clipPath id="c"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="14"/></clipPath><linearGradient id="n" x2="0" y2="1"><stop stop-color="#171226"/><stop offset="1" stop-color="#4a3789"/></linearGradient>'
          f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="14" fill="url(#n)" stroke="#43366b" stroke-width="2"/><g clip-path="url(#c)"><circle cx="742" cy="58" r="24" fill="#f1ebff"/>'
@@ -29,12 +29,12 @@ def draw(names):
     for i in range(16): b += flower(25 + i * 54 + r.randint(-14, 14), 196 + r.randint(-6, 12), .42, i)
     shown = names[-SHOWN:]; rows = [shown[i:i + 8] for i in range(0, len(shown), 8)]
     for k, row in enumerate(rows):
-        y = 294 + 88 * k
+        y = 294 + 112 * k
         for i, n in enumerate(row):
             x = W * (i + 1) / (len(row) + 1) if len(row) < 8 else 55 + i * 107
             b += flower(x, y, .92, n, n if len(n) < 15 else n[:13] + "…")
     b += "</g>"
-    css = "text{font:700 12px ui-monospace,Menlo,Consolas,monospace;fill:#33264f}.w{animation:w 5s ease-in-out infinite}@keyframes w{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}.s{fill:#fff;opacity:.85;animation:s 12s linear infinite}@keyframes s{to{transform:translate(30px,540px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+    css = "text{font:700 12px ui-monospace,Menlo,Consolas,monospace;fill:#33264f}.w{animation:w 5s ease-in-out infinite}@keyframes w{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}.s{fill:#fff;opacity:.85;animation:s 12s linear infinite}@keyframes s{to{transform:translate(30px,600px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     SVG.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="A snowy garden of crocuses planted by visitors"><style>{css}</style>{b}</svg>', encoding="utf8")
 
 if __name__ == "__main__":
