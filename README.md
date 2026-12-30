@@ -12,6 +12,8 @@
     <img src="art/stack-light.svg" width="860" alt="Tech stack. Languages: Python, TypeScript, JavaScript, Dart, Go, C, C++. Mobile: Flutter, React Native, Expo. Web and backend: Node.js, Express, FastAPI, Tailwind CSS. AI: AI agents, MCP, Claude Agent SDK, Gemini API, Ollama, RAG. Data: PostgreSQL, Prisma, Supabase, MongoDB, SQLite, FalkorDB. Tools: Git, Docker, Firebase, Vercel, Playwright.">
 </picture>
 
+<a href="https://github.com/cigdem-gokdas/dieline"><picture><source media="(prefers-color-scheme: dark)" srcset="art/measured-print-dark.svg"><img src="art/measured-print-light.svg" width="420" alt="Print. New artwork on an old carton die: the die moves 0.0000 mm in my tests."></picture></a> <a href="https://github.com/cigdem-gokdas/talk2reel"><picture><source media="(prefers-color-scheme: dark)" srcset="art/measured-video-dark.svg"><img src="art/measured-video-light.svg" width="420" alt="Video. Cutting talking videos: 10.9% of 2,166 Turkish words heard wrong."></picture></a> <a href="https://github.com/cigdem-gokdas/photo2avatar"><picture><source media="(prefers-color-scheme: dark)" srcset="art/measured-3d-dark.svg"><img src="art/measured-3d-light.svg" width="420" alt="3D. An avatar from one photo: 1.1 to 3.2% off the photo. Two people differ by 5.9%."></picture></a> <a href="https://github.com/cigdem-gokdas/MOBA-waffle"><picture><source media="(prefers-color-scheme: dark)" srcset="art/measured-mobile-dark.svg"><img src="art/measured-mobile-light.svg" width="420" alt="Mobile. A waffle game in Flutter: 187 tests pass."></picture></a>
+
 <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/path-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="art/path-mobile-light.svg">

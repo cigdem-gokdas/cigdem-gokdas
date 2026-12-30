@@ -73,6 +73,24 @@ def about(s):
     for ln in ty.wrap("Away from the screen: yoga and anything creative.", 14, s.face("body"), s.w - 8): say(s, ln, 4, low + 18, 14, "glow"); low += 20
 
 
+G = "https://github.com/cigdem-gokdas/"
+MEASURED = (("Print", "ruler", "dieline", "New artwork on an old carton die: the die moves 0.0000 mm in my tests."),
+            ("Video", "ear", "talk2reel", "Cutting talking videos: 10.9% of 2,166 Turkish words heard wrong."),
+            ("3D", "statue", "photo2avatar", "An avatar from one photo: 1.1 to 3.2% off the photo. Two people differ by 5.9%."),
+            ("Mobile", "phone", "MOBA-waffle", "A waffle game in Flutter: 187 tests pass."))
+
+
+def measured():
+    """One measured result for each field, linked to the page that shows how it was measured."""
+    tags = []
+    for head, icon, repo, line in MEASURED:
+        def draw(s):
+            thing(s, icon, 40, 48, 1); say(s, head, 92, 28, 17, "ink", "bold")
+            for i, ln in enumerate(ty.wrap(line, 15, s.face("body"), 318)): say(s, ln, 92, 52 + i * 22, 15, "dim")
+        tags.append(f'<a href="{G}{repo}">' + re.sub(r"\s*\n\s*", "", save(draw, "measured-" + head.lower(), (420, 104), None, f"{head}. {line}")) + "</a>")
+    return " ".join(tags)
+
+
 def link(name, icon, url):
     def draw(s): thing(s, icon, 24, 23, .62); say(s, name, 52, 29, 17, "ink", "bold")
     return f'<a href="{url}">' + re.sub(r"\s*\n\s*", "", save(draw, name.lower(), (150, 46), None, name)) + "</a>"
@@ -81,6 +99,7 @@ def link(name, icon, url):
 P = [save(hero("Çiğdem Gökdaş", "", crocus, "çiğdem is Turkish for crocus", frames=5, inks=FLOWER), "hero", (860, 300), (440, 480),
           "Çiğdem Gökdaş. Çiğdem is Turkish for crocus, and a violet crocus opens."),
      save(stack, "stack", (860, 400), (440, 740), "Tech stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in STACK.items())),
+     measured(),
      save(path, "path", (860, 290), (440, 690), "My path, as a crocus that grows. 2024: computer engineering at İstinye University. 2025: 42 İstanbul, four weeks of C. Summer 2026: software internship at İşler Teknoloji. Now: mathematics at Yıldız Technical University."),
      save(about, "about", (860, 270), (440, 530), " ".join(f"{k}: {v}" for k, v in ABOUT) + " Away from the screen: yoga and anything creative."),
      link("LinkedIn", "chat", "https://www.linkedin.com/in/cigdemgokdas") + " " + link("Portfolio", "house", "https://cigdem-gokdas.github.io/cigdem-portfolyo/")]
