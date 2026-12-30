@@ -74,20 +74,22 @@ def about(s):
 
 
 G = "https://github.com/cigdem-gokdas/"
-MEASURED = (("Print", "ruler", "dieline", "New artwork on an old carton die: the die moves 0.0000 mm in my tests."),
-            ("Video", "ear", "talk2reel", "Cutting talking videos: 10.9% of 2,166 Turkish words heard wrong."),
-            ("3D", "statue", "photo2avatar", "An avatar from one photo: 1.1 to 3.2% off the photo. Two people differ by 5.9%."),
-            ("Mobile", "phone", "MOBA-waffle", "A waffle game in Flutter: 187 tests pass."))
+PROJECTS = (("AI", "statue", "photo2avatar", "One photo in, a talking 3D avatar out. It differs 1.1 to 3.2% from the photo."),
+            ("AI", "sound", "voice2avatar", "Reads aloud and talks back, in my own voice. The first sound comes after 0.3 s."),
+            ("Mobile", "phone", "MOBA-waffle", "A waffle game in Flutter. 187 tests pass."),
+            ("Mobile", "chat", "Etkinlikler", "Campus events in Flutter and Supabase. 230 tests pass."),
+            ("Tools", "scissors", "talk2reel", "Cuts talking videos on my Mac. 1 ms between picture and sound."),
+            ("Tools", "ruler", "dieline", "New artwork on an old carton die. The die moves 0.0000 mm in my tests."))
 
 
-def measured():
-    """One measured result for each field, linked to the page that shows how it was measured."""
+def projects():
+    """My projects by field, each with one measured result and a link to the page that shows how it was measured."""
     tags = []
-    for head, icon, repo, line in MEASURED:
+    for group, icon, name, line in PROJECTS:
         def draw(s):
-            thing(s, icon, 40, 48, 1); say(s, head, 92, 28, 17, "ink", "bold")
-            for i, ln in enumerate(ty.wrap(line, 15, s.face("body"), 318)): say(s, ln, 92, 52 + i * 22, 15, "dim")
-        tags.append(f'<a href="{G}{repo}">' + re.sub(r"\s*\n\s*", "", save(draw, "measured-" + head.lower(), (420, 104), None, f"{head}. {line}")) + "</a>")
+            thing(s, icon, 40, 56, 1.1); say(s, group, 92, 24, 15, "glow", "bold"); say(s, name, 92, 48, 18, "ink", "bold")
+            for i, ln in enumerate(ty.wrap(line, 15, s.face("body"), 318)): say(s, ln, 92, 72 + i * 21, 15, "dim")
+        tags.append(f'<a href="{G}{name}">' + re.sub(r"\s*\n\s*", "", save(draw, "project-" + name.lower(), (420, 130), None, f"{group}, {name}. {line}")) + "</a>")
     return " ".join(tags)
 
 
@@ -99,7 +101,8 @@ def link(name, icon, url):
 P = [save(hero("Çiğdem Gökdaş", "", crocus, "çiğdem is Turkish for crocus", frames=5, inks=FLOWER), "hero", (860, 300), (440, 480),
           "Çiğdem Gökdaş. Çiğdem is Turkish for crocus, and a violet crocus opens."),
      save(stack, "stack", (860, 400), (440, 740), "Tech stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in STACK.items())),
-     measured(),
+     save(lambda s: say(s, "Projects", 4, 34, 28, "ink", "display"), "projects", (860, 48), (440, 48), "Projects"),
+     projects(),
      save(path, "path", (860, 290), (440, 690), "My path, as a crocus that grows. 2024: computer engineering at İstinye University. 2025: 42 İstanbul, four weeks of C. Summer 2026: software internship at İşler Teknoloji. Now: mathematics at Yıldız Technical University."),
      save(about, "about", (860, 270), (440, 530), " ".join(f"{k}: {v}" for k, v in ABOUT) + " Away from the screen: yoga and anything creative."),
      link("LinkedIn", "chat", "https://www.linkedin.com/in/cigdemgokdas") + " " + link("Portfolio", "house", "https://cigdem-gokdas.github.io/cigdem-portfolyo/")]
