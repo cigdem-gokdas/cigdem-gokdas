@@ -13,15 +13,6 @@
 </picture>
 
 <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/projects-mobile-dark.svg">
-    <source media="(max-width: 600px)" srcset="art/projects-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="art/projects-dark.svg">
-    <img src="art/projects-light.svg" width="860" alt="Projects">
-</picture>
-
-<a href="https://github.com/cigdem-gokdas/photo2avatar"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-photo2avatar-dark.svg"><img src="art/project-photo2avatar-light.svg" width="420" alt="AI, photo2avatar. One photo in, a talking 3D avatar out. It differs 1.1 to 3.2% from the photo."></picture></a> <a href="https://github.com/cigdem-gokdas/voice2avatar"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-voice2avatar-dark.svg"><img src="art/project-voice2avatar-light.svg" width="420" alt="AI, voice2avatar. Reads aloud and talks back, in my own voice. The first sound comes after 0.3 s."></picture></a> <a href="https://github.com/cigdem-gokdas/MOBA-waffle"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-moba-waffle-dark.svg"><img src="art/project-moba-waffle-light.svg" width="420" alt="Mobile, MOBA-waffle. A waffle game in Flutter. 187 tests pass."></picture></a> <a href="https://github.com/cigdem-gokdas/Etkinlikler"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-etkinlikler-dark.svg"><img src="art/project-etkinlikler-light.svg" width="420" alt="Mobile, Etkinlikler. Campus events in Flutter and Supabase. 230 tests pass."></picture></a> <a href="https://github.com/cigdem-gokdas/talk2reel"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-talk2reel-dark.svg"><img src="art/project-talk2reel-light.svg" width="420" alt="Tools, talk2reel. Cuts talking videos on my Mac. 1 ms between picture and sound."></picture></a> <a href="https://github.com/cigdem-gokdas/dieline"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-dieline-dark.svg"><img src="art/project-dieline-light.svg" width="420" alt="Tools, dieline. New artwork on an old carton die. The die moves 0.0000 mm in my tests."></picture></a>
-
-<picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/path-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="art/path-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="art/path-dark.svg">
